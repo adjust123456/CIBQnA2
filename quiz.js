@@ -16,6 +16,7 @@ function startQuiz({ title, questions }) {
     const options = byId('options');
     const answer = byId('answer');
     const reveal = byId('reveal');
+    const randomQuestion = byId('random-question');
     const previous = byId('previous');
     const next = byId('next');
     const questionLinks = byId('question-links');
@@ -55,6 +56,14 @@ function startQuiz({ title, questions }) {
         return button;
     });
 
+    function randomCandidates() {
+        const candidates = [];
+        for (const [index, { revealed }] of responses.entries()) {
+            if (index !== currentIndex && !revealed) candidates.push(index);
+        }
+        return candidates;
+    }
+
     function renderResponse() {
         const { selected, revealed } = responses[currentIndex];
         const { correct, options } = questions[currentIndex];
@@ -69,6 +78,7 @@ function startQuiz({ title, questions }) {
         // Keep focus on the reveal button after activation so keyboard users can continue.
         reveal.setAttribute('aria-disabled', String(revealed));
         answer.textContent = revealed ? `คำตอบที่ถูกต้องคือ ${correct}. ${options[correct]}` : '';
+        randomQuestion.disabled = randomCandidates().length === 0;
     }
 
     function renderQuestion() {
@@ -105,6 +115,12 @@ function startQuiz({ title, questions }) {
         if (response.revealed) return;
         response.revealed = true;
         renderResponse();
+    });
+
+    randomQuestion.addEventListener('click', () => {
+        const candidates = randomCandidates();
+        const drawn = candidates[Math.floor(Math.random() * candidates.length)];
+        if (drawn !== undefined) goTo(drawn);
     });
 
     previous.addEventListener('click', () => goTo(currentIndex - 1));
