@@ -19,7 +19,6 @@ function startQuiz({ title, questions }) {
     const randomQuestion = byId('random-question');
     const previous = byId('previous');
     const next = byId('next');
-    const questionLinks = byId('question-links');
     let currentIndex = 0;
     let responses = questions.map(() => ({ selected: null, revealed: false }));
 
@@ -43,17 +42,6 @@ function startQuiz({ title, questions }) {
         });
         options.append(button);
         return { letter, button, text };
-    });
-
-    const jumpButtons = questions.map(({ number }, index) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'control question-link';
-        button.textContent = number;
-        button.setAttribute('aria-label', `ข้อ ${number}`);
-        button.addEventListener('click', () => goTo(index));
-        questionLinks.append(button);
-        return button;
     });
 
     function randomCandidates() {
@@ -88,14 +76,6 @@ function startQuiz({ title, questions }) {
 
         for (const { letter, text } of optionButtons) {
             text.textContent = item.options[letter];
-        }
-
-        for (const [index, button] of jumpButtons.entries()) {
-            if (index === currentIndex) {
-                button.setAttribute('aria-current', 'step');
-            } else {
-                button.removeAttribute('aria-current');
-            }
         }
 
         previous.disabled = currentIndex === 0;

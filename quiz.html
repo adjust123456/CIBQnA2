@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>แบบทดสอบ | CIB</title>
     <link rel="stylesheet" href="./styles.css">
-    <link rel="stylesheet" href="./quiz-pages.css">
-    <script type="module" src="./quiz.js"></script>
+    <link rel="stylesheet" href="./quiz-pages.css?v=2">
+    <script type="module" src="./quiz.js?v=2"></script>
 </head>
 <body class="quiz-site">
     <main class="quiz-panel">
@@ -28,13 +28,10 @@
                 <div id="answer" class="answer" role="status"></div>
             </section>
 
-            <nav class="quiz-navigation" aria-label="ไปยังข้อคำถาม">
-                <div id="question-links" class="question-links" role="group" aria-label="เลือกหมายเลขข้อ"></div>
-                <div class="quiz-actions">
-                    <button type="button" id="previous" class="control">← ข้อก่อนหน้า</button>
-                    <button type="button" id="reset" class="control">เริ่มใหม่</button>
-                    <button type="button" id="next" class="control">ข้อถัดไป →</button>
-                </div>
+            <nav class="quiz-actions" aria-label="ไปยังข้อคำถาม">
+                <button type="button" id="previous" class="control">← ข้อก่อนหน้า</button>
+                <button type="button" id="reset" class="control">เริ่มใหม่</button>
+                <button type="button" id="next" class="control">ข้อถัดไป →</button>
             </nav>
         </div>
         <p id="quiz-error" hidden>ไม่พบชุดคำถามนี้ กรุณากลับไปเลือกชุดคำถาม</p>
