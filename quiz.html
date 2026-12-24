@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบ | CIB</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./quiz-pages.css">
+    <script type="module" src="./quiz.js"></script>
+</head>
+<body class="quiz-site">
+    <main class="quiz-panel">
+        <header class="quiz-header">
+            <img src="./header-image.jpg" alt="ตำรวจสอบสวนกลาง CIB" width="500" height="500" class="quiz-logo">
+            <h1 id="quiz-title">แบบทดสอบ CIB</h1>
+            <a class="control home-link" href="./index.html">กลับหน้าเลือกชุด</a>
+        </header>
+
+        <div id="quiz-content" hidden>
+            <section class="question" aria-labelledby="question-title">
+                <p id="question-number" class="question-number"></p>
+                <h2 id="question-title" tabindex="-1" aria-describedby="question-number"></h2>
+                <div id="options" class="options" role="group" aria-label="ตัวเลือกคำตอบ"></div>
+                <button type="button" id="reveal" class="control reveal">เฉลยคำตอบ</button>
+                <div id="answer" class="answer" role="status"></div>
+            </section>
+
+            <nav class="quiz-navigation" aria-label="ไปยังข้อคำถาม">
+                <div id="question-links" class="question-links" role="group" aria-label="เลือกหมายเลขข้อ"></div>
+                <div class="quiz-actions">
+                    <button type="button" id="previous" class="control">← ข้อก่อนหน้า</button>
+                    <button type="button" id="reset" class="control">เริ่มใหม่</button>
+                    <button type="button" id="next" class="control">ข้อถัดไป →</button>
+                </div>
+            </nav>
+        </div>
+        <p id="quiz-error" hidden>ไม่พบชุดคำถามนี้ กรุณากลับไปเลือกชุดคำถาม</p>
+        <noscript><p>กรุณาเปิด JavaScript เพื่อเริ่มแบบทดสอบ</p></noscript>
+    </main>
+</body>
+</html>

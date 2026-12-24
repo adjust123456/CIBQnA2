@@ -3,23 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ตอบคำถามลุ้นจับไข่หนุมาน</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>เลือกชุดคำถาม | CIB</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./quiz-pages.css">
+    <script type="module" src="./landing.js"></script>
 </head>
-<body>
-    <div class="container">
-        <header>
-            <img src="header-image.jpg" alt="Header Image" class="header-image">
-            <h1>ตอบคำถามลุ้นจับไข่หนุมาน</h1>
+<body class="quiz-site">
+    <main class="quiz-panel landing-panel">
+        <header class="quiz-header">
+            <img src="./header-image.jpg" alt="ตำรวจสอบสวนกลาง CIB" width="500" height="500" class="quiz-logo">
+            <h1>เลือกชุดคำถาม</h1>
         </header>
-        <div id="random-number-display">กดปุ่มเพื่อสุ่มคำถาม</div>
-        <div id="question-display" style="display: none;">คำถามจะปรากฏที่นี่</div>
-        <div id="answer-display" style="display: none;">กดปุ่มเฉลยเพื่อดูคำตอบ</div>
-        <button id="random-number-button" class="btn btn-random">สุ่มคำถาม</button>
-        <button id="show-question-button" class="btn btn-question" style="display: none;">แสดงคำถาม</button>
-        <button id="show-answer-button" class="btn btn-answer" style="display: none;">เฉลย</button>
-        <button id="reset-button" class="btn btn-reset" style="display: none;">กลับหน้าแรก</button>
-    </div>
-    <script src="scripts.js"></script>
+        <nav id="quiz-sets" class="quiz-cards" aria-label="ชุดคำถาม"></nav>
+        <noscript><p>กรุณาเปิด JavaScript เพื่อแสดงรายการชุดคำถาม</p></noscript>
+    </main>
+    <template id="quiz-card-template">
+        <a class="quiz-card">
+            <h2></h2>
+            <p></p>
+            <span class="quiz-card-footer">
+                <span class="quiz-count"></span>
+                <span aria-hidden="true">→</span>
+            </span>
+        </a>
+    </template>
 </body>
 </html>
