@@ -12,7 +12,6 @@ if (quiz?.questions?.length) {
 
 function startQuiz({ title, questions }) {
     const question = byId('question-title');
-    const number = byId('question-number');
     const options = byId('options');
     const answer = byId('answer');
     const reveal = byId('reveal');
@@ -71,7 +70,6 @@ function startQuiz({ title, questions }) {
 
     function renderQuestion() {
         const item = questions[currentIndex];
-        number.textContent = `ข้อ ${item.number} จาก ${questions.length}`;
         question.textContent = item.question;
 
         for (const { letter, text } of optionButtons) {

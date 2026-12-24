@@ -165,13 +165,6 @@
     padding-block: clamp(14px, 2vw, 26px);
 }
 
-.question-number {
-    margin: 0 0 5px;
-    font-size: clamp(1.25rem, 1.8vw, 1.9rem);
-    color: var(--cib-blue);
-    font-weight: bold;
-}
-
 .question h2 {
     margin: 0 0 clamp(12px, 2vw, 24px);
     font-size: clamp(1.65rem, 3vw, 3.5rem);
